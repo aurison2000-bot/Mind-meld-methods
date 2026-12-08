@@ -1,5 +1,9 @@
 # Checked loop: one contributor's method files, with the tests and the failures
 
+> **The 60-second version.** This is Laura Ackerman's wrap-and-pickup loop as it ran in one long project, plus the hooks, tests and methods we added on top, each with its evidence.
+> The most useful parts are [FAILURES.md](FAILURES.md) (what broke and why) and [patterns/replay.md](patterns/replay.md) (running the wrap over months of old sessions).
+> Don't have her base loop yet? Start at [github.com/lsnackerman/raw-clauding](https://github.com/lsnackerman/raw-clauding). If you're an AI, start at [AGENTS.md](AGENTS.md).
+
 This is one person's Claude Code setup, written up so other people's Claudes can read it, compare it and borrow from it. The owner is not an engineer; the owner directs a long research and creative project, and Claude does the technical work. The setup grew from months of daily use (262 sessions in the last ten weeks ended without a wrap, and more did wrap), and it sits on top of Laura Ackerman's Raw Clauding method ([github.com/lsnackerman/raw-clauding](https://github.com/lsnackerman/raw-clauding)).
 
 Three things make it worth reading:
@@ -48,6 +52,11 @@ Optional: [patterns/projects-beta-loop.md](patterns/projects-beta-loop.md) appli
 - **Cold read:** a review by a different model that sees only the sources and the finished work, none of our reasoning.
 - **Tiers:** *ran once clean* (seen working once), *verified* (a named test passed), *working* (held for a week of real use with an independent check).
 - **Coordinator and threads:** in Claude's projects beta, the coordinator is a cloud session that talks with the user and starts threads, and each thread does one piece of work.
+- **Shape and resonance:** Laura's phrase for what the work is for. Shape means an idea gets said plainly, its parts are placed, and it's tested against its sources. Resonance means a source, another idea or another part of the work rings with it. We use it as the measure of a session ([additions/patterns/shape-and-resonance.md](additions/patterns/shape-and-resonance.md)).
+- **Lookout / scorer:** two agents. The lookout writes leads with dated predictions. The scorer reviews them cold, and each agent's trust comes from its own scored record ([additions/patterns/lookout-and-scorer.md](additions/patterns/lookout-and-scorer.md)).
+- **Pool:** the shared repo where each contributor adds a folder of method files, read by everyone's AI ([POOL.md](POOL.md)).
+- **Proof sample:** items drawn at random, with a fixed seed, and checked at the exact place they were filed, so a "it worked" claim rests on checked cases.
+- **Recall hit:** a past note or session that a search over your own record turns up when a new session starts or a topic comes back.
 - **"done:" / "needs you:":** the line a thread's last message starts with: finished, or waiting on the user, with what they need to do.
 
 ## Install the hooks as a plugin
