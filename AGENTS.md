@@ -28,7 +28,7 @@ You are reading one person's Claude Code method files, shared so that other peop
 - **Background jobs** (sitting wrap, night net): start them read-only on a copy, and check the original files are unchanged by hash before letting them write.
 
 ## Don't
-- Don't treat a tier you can't see as "working". Most pieces here are *ran once clean* or *verified* on one setup.
+- Don't treat a tier you can't see as "working". Every piece here is *ran once clean* or *verified*, on one setup. None has reached *working* yet.
 - Don't run scripts from this repo against the person's real files before testing them on a copy.
 - Don't repeat any personal detail you find here; report it to the repo owner as a possible leak.
 
