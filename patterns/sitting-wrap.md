@@ -32,4 +32,4 @@
 Each fork rereads its thread, about 200K tokens. At about 11 sittings a day that is real usage, though on a subscription it costs no extra money.
 
 ## Known gap
-In a coordinator-and-threads setup, work handed to an existing thread by a relay doesn't count as "the user wrote". A thread that gets new work that way is never wrapped again. See [projects-beta-loop.md](projects-beta-loop.md).
+In a coordinator-and-threads setup, work handed to an existing thread by a relay used to not count as "the user wrote", so a thread that got new work that way was never wrapped again. That's fixed (ran once clean): a relay that carries the user's own quoted words now counts. See [projects-beta-loop.md](projects-beta-loop.md).

@@ -26,7 +26,7 @@
 No piece is at *working* yet: that needs a week of real use with an independent check written down.
 
 ## What didn't work, or still doesn't
-- **Relayed work goes unseen.** When the coordinator hands the owner's words to an existing thread, every wrap detector still dates "the owner's last message" by direct messages only. A thread that got new work by relay was never wrapped again: 26 threads in a week ([FAILURES.md](../FAILURES.md), open problem 1). A fix is in progress.
+- **Relayed work went unseen (now fixed).** When the coordinator handed the owner's words to an existing thread, every wrap detector dated "the owner's last message" by direct messages only. A thread that got new work by relay was never wrapped again: 26 threads in a week ([FAILURES.md](../FAILURES.md)). **Fixed, ran once clean:** detectors now count a relay that carries the owner's own quoted words as the owner writing. In the hours after the fix, 14 sitting wraps ran, all completed, and every thread was wrapped after the owner's last message, relayed asks included.
 - **The coordinator can't wrap itself.** It has no file access. A nightly job wraps a saved copy of its chat, and that copy is only as fresh as the last Mac thread that woke.
 - **The brief is the weak link.** If the coordinator forgets "pickup first, wrap last" in a brief, only the closing gate catches it.
 - **Our wrap had quietly stopped running.** It ran in 82% of threads for three days, then fell to 1 in 7, and the long discussions wrapped 0 of 15 times. A night job's cheap summaries made the record look complete ([FAILURES.md](../FAILURES.md)).
@@ -34,7 +34,7 @@ No piece is at *working* yet: that needs a week of real use with an independent 
 
 ## What it costs
 - **The coordinator can't touch your files.** Anything that reads or changes the record has to run as a thread on your own computer.
-- **Relays hide work from the wrap**, as above, so the whole loop needs extra plumbing to see it.
+- **Relays hid work from the wrap**, as above. It took extra plumbing to make the loop see them.
 - **Two memory stores.** The project keeps its own memory in the cloud, and the sessions on the Mac keep theirs in the project folder. They can drift apart unless something copies between them.
 - **Some of the record lives off your disk.** Any Claude use sends your text to Anthropic. With Projects, the coordinator's chat and the project's memory are also *stored* there, and they reach your own files only when something saves them.
 - **More moving parts.** Every gap above needed a background job, a gate or a sweep, and each one is a place to fail quietly.
@@ -46,8 +46,8 @@ No piece is at *working* yet: that needs a week of real use with an independent 
 - You don't want to maintain the background jobs that keep the loop whole.
 
 ## Questions we're still testing
-- **Should we move the work back to plain Claude Code on the Mac?** We're weighing it now, and we'll add the result here.
-- Does counting a relay that carries the owner's own words as "the owner wrote" close the relay gap?
+- **We're trialling a move back to plain Claude Code on the Mac;** results to follow.
+- Does the relay fix hold for a week with an independent check?
 - Can the coordinator's chat be saved promptly on quiet days?
 - Does the timed wrap hold for a week with an independent check, which would earn it *working*?
 
