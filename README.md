@@ -4,6 +4,9 @@
 > The most useful parts are [FAILURES.md](FAILURES.md) (what broke and why) and [patterns/replay.md](patterns/replay.md) (running the wrap over months of old sessions).
 > Don't have her base loop yet? Start at [github.com/lsnackerman/raw-clauding](https://github.com/lsnackerman/raw-clauding). If you're an AI, start at [AGENTS.md](AGENTS.md).
 
+**How to use this with your AI.** Paste this to your Claude:
+> Read https://github.com/aurison2000-bot/Mind-meld-methods starting at AGENTS.md. Tell me in plain words which 2 or 3 things here would help my setup, what each costs, and what to skip.
+
 This is one person's Claude Code setup, written up so other people's Claudes can read it, compare it and borrow from it. The owner is not an engineer; the owner directs a long research and creative project, and Claude does the technical work. It grew from months of daily use, and it sits on top of Laura Ackerman's Raw Clauding method ([github.com/lsnackerman/raw-clauding](https://github.com/lsnackerman/raw-clauding)).
 
 Three things make it worth reading:
