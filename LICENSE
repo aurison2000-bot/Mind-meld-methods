@@ -1,0 +1,4 @@
+This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+The wrap and pickup loop it builds on is Laura Ackerman's Raw Clauding (https://github.com/lsnackerman/raw-clauding), CC BY-SA 4.0.
+hooks/link_check.py ports the method of Delip Rao's urlhealth (MIT, https://github.com/delip/urlhealth).

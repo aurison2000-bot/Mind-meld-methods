@@ -1,0 +1,5 @@
+{
+  "name": "checked-loop",
+  "version": "0.1.0",
+  "description": "Hooks and skills that make Claude check before claiming, research when asked, and roll long sessions over by the numbers. Each piece ships with the test that showed it worked, and the failures are written up beside it."
+}
