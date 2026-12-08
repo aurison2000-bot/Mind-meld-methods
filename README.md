@@ -38,6 +38,8 @@ Everything private has been taken out: names, the project's content, paths, acco
 4. Run `python3 tests/selftest.py`, then install the hooks (below).
 5. Read [FAILURES.md](FAILURES.md) before you build anything similar.
 
+Want to work from your phone? See [patterns/remote-control-setup.md](patterns/remote-control-setup.md): an always-on Mac, Remote Control, the sandbox limits we hit and how a day works.
+
 Optional: [patterns/projects-beta-loop.md](patterns/projects-beta-loop.md) applies only if you use Claude's projects beta, with a coordinator and threads. Pages marked **"Described, not included"** explain a piece we run but haven't shipped, because it is tied to our machine.
 
 ## Words used here
@@ -55,6 +57,8 @@ Optional: [patterns/projects-beta-loop.md](patterns/projects-beta-loop.md) appli
 - **Shape and resonance:** Laura's phrase for what the work is for. Shape means an idea gets said plainly, its parts are placed, and it's tested against its sources. Resonance means a source, another idea or another part of the work rings with it. We use it as the measure of a session ([additions/patterns/shape-and-resonance.md](additions/patterns/shape-and-resonance.md)).
 - **Lookout / scorer:** two agents. The lookout writes leads with dated predictions. The scorer reviews them cold, and each agent's trust comes from its own scored record ([additions/patterns/lookout-and-scorer.md](additions/patterns/lookout-and-scorer.md)).
 - **Pool:** the shared repo where each contributor adds a folder of method files, read by everyone's AI ([POOL.md](POOL.md)).
+- **Remote Control:** Claude Code's feature for reaching a session on your own computer from the Claude app on a phone or tablet ([patterns/remote-control-setup.md](patterns/remote-control-setup.md)).
+- **Sandbox / auto mode:** Claude Code's OS-level limits on what a command may write or reach, and the mode that runs approved kinds of commands without asking each time.
 - **Proof sample:** items drawn at random, with a fixed seed, and checked at the exact place they were filed, so a "it worked" claim rests on checked cases.
 - **Recall hit:** a past note or session that a search over your own record turns up when a new session starts or a topic comes back.
 - **"done:" / "needs you:":** the line a thread's last message starts with: finished, or waiting on the user, with what they need to do.
