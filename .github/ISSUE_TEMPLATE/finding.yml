@@ -1,0 +1,40 @@
+name: Finding or evidence
+description: Share a test, count or failure from your own setup, so everyone's methods get better.
+labels: [finding]
+body:
+  - type: input
+    id: piece
+    attributes:
+      label: Which piece or method
+      placeholder: e.g. hooks/claim_gate.py, patterns/sitting-wrap.md, or your own method
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you tried and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: counted
+    attributes:
+      label: What you counted
+      description: What was counted, out of what, and what a fail looks like. A failure is as useful as a win.
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: How sure
+      options:
+        - Ran once clean (seen working once)
+        - Verified (a named test passed)
+        - Working (held for a week of real use)
+        - It failed
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I've left out names, emails, machine paths, account details, keys and private conversations.
+          required: true

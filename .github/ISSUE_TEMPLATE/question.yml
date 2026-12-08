@@ -1,0 +1,16 @@
+name: Question
+description: Ask how a piece works or whether it fits your setup.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Name the file or pattern it's about, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup (optional)
+      description: Claude Code version, OS, whether you use Laura's loop. Leave out names, paths and keys.

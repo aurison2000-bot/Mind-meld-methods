@@ -82,6 +82,10 @@ Or copy a single hook into your own `settings.json` hooks block. Each hook's top
 4. **Wrap at the end of every sitting, not only when a task is "done".** Long open discussions never reach "done", so they never wrapped: 0 of 15 such sittings. A timed wrap now runs in a copy of the session. So far it has run one unattended night, where all 9 copies completed, so it's rated *ran once clean* ([patterns/sitting-wrap.md](patterns/sitting-wrap.md)).
 5. **Your own past is a test set.** Over ten weeks, 262 local sessions had ended without a wrap. Replaying the wrap over them, plus 41 recovered cloud chats, routed 333 items, including 115 open threads, 74 questions owed to the user and 65 of the user's corrections. We checked 30 of them at the place they were filed, 10 ourselves and 20 by another model working cold, and found none filed wrongly (one couldn't be checked). It has run once ([patterns/replay.md](patterns/replay.md)).
 
+## Join in
+
+Take whatever helps: fork it, copy it, adapt it. Nobody needs to wait on us. To share back what you adapted, a finding or a question, see [CONTRIBUTING.md](CONTRIBUTING.md). Ideas and questions go in [Discussions](../../discussions), and findings and problems go in issues.
+
 ## Credit and licence
 
 The wrap and pickup loop is Laura Ackerman's (Raw Clauding, CC BY-SA 4.0). We don't reprint her text here. [patterns/wrap-additions.md](patterns/wrap-additions.md) describes only what we add on top, so it falls under the same licence. The link checker ports the method of Delip Rao's urlhealth (MIT). The claim gate's idea comes from Daniel Miessler's LifeOS VerificationGate. The rest is ours, under CC BY-SA 4.0 (see [LICENSE](LICENSE)).

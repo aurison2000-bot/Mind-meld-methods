@@ -1,0 +1,13 @@
+title: "[Adapted] "
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you adapted, and from where
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: What you counted, out of what. Failures welcome. Leave out names, paths and keys.
