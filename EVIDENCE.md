@@ -4,7 +4,7 @@ Tiers: **ran once clean** means seen working once. **Verified** means a named te
 
 | Piece | What it fixed | Test | Tier |
 |---|---|---|---|
-| Rules injected at session start (plugin SessionStart hook) | Rules not reaching sessions | Plugin eval: a control phrase known with the plugin 2 of 2, without it 0 of 2. "Research before answering" 3/3 with the rules vs 0/3 without. "Decide, no option menu" 3/3 vs 1/3. "State the risk once" 3/3 vs 0/3. About $4. | Verified |
+| Rules injected at session start (a SessionStart hook in our own plugin; not in this repo) | Rules not reaching sessions | Plugin eval: a control phrase known with the plugin 2 of 2, without it 0 of 2. "Research before answering" 3/3 with the rules vs 0/3 without. "Decide, no option menu" 3/3 vs 1/3. "State the risk once" 3/3 vs 0/3. About $4. | Verified |
 | [Claim gate](hooks/claim_gate.py) (Stop) | Unchecked "done" or "works", the user's reasons stated unquoted, steps handed over with no checks | 23 gold cases right, with 3 known misses by design. On 593 past replies it would block 5.4%, about half of those justified. Live: blocked a bare "The publish job works." and the redo said it was unchecked. | Verified |
 | [Link checker](hooks/link_check.py) | Made-up and dead links | 8 controls: 4 real live, 3 fake caught, 1 bot wall left unknown. 137 past links: 118 open, 16 unchecked, 3 really dead. Live: a fake link was refused 2 of 2. | Verified |
 | [Research trigger](hooks/research_trigger.py) (UserPromptSubmit) | Research skill never loading (listing over budget) | 22/22 trigger cases. Live: the first tool call was the skill 3/3, and the near miss loaded nothing. A/B 5/6 vs 4/6. On 1,119 real prompts it fired on 22%. | Verified |

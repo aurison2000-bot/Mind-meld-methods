@@ -19,8 +19,8 @@ We removed names, the project's content, paths, account details and conversation
 
 | Folder or file | What it is | Install it? |
 |---|---|---|
-| [`hooks/`](hooks/) | Four hooks: a claim gate, a link checker, a research trigger, and a context watch that rolls a long session over. Standard-library Python 3.9+. | Yes, as a plugin (see below), or copy one hook. |
-| [`tests/selftest.py`](tests/selftest.py) | A known-bad and a known-good case for each hook. It passes 17 of 17 offline. | Run it before and after you change a hook. |
+| [`hooks/`](hooks/) | Three hooks and a helper. **Claim gate** (Stop): makes Claude redo a reply that claims what it didn't check. **Research trigger** (UserPromptSubmit): loads your research skill when the user asks for research. **Context watch** (SessionStart, UserPromptSubmit, PostToolUse): warns at 300K tokens and asks for a rollover at 400K. **link_check.py** is a helper the claim gate uses to test cited links, so the gate makes network requests. The claim gate and context watch keep small logs in `~/.claude/hook-state/`. Standard-library Python 3.9+. | Yes (see below), one hook at a time. |
+| [`tests/selftest.py`](tests/selftest.py) | Known-bad and known-good cases for the claim gate, research trigger and context watch (link checks are skipped offline). It passes 17 of 17. | Run it before and after you change a hook. |
 | [`skills/check-before-claiming/`](skills/check-before-claiming/SKILL.md) | How to check before saying "done", "works" or a number. It goes with the claim gate. | Yes. |
 | [`skills/pool-reader/`](skills/pool-reader/SKILL.md) | An agent that reads everyone's pooled files and reports patterns back. | For the shared repo. |
 | [`rules/`](rules/) | Two templates: a 20-rule always-on page, and a 12-line page of the user's corrections. Includes how we sized them and the test that chose between versions. | Copy the shape, write your own rules. |
@@ -28,7 +28,7 @@ We removed names, the project's content, paths, account details and conversation
 | [`EVIDENCE.md`](EVIDENCE.md) | One table: each piece, what it fixed, the test, and its tier. | |
 | [`FAILURES.md`](FAILURES.md) | What failed, why, and what we do now. Known problems that are still open are at the end. | Read this first. |
 | [`POOL.md`](POOL.md) | A proposed layout for the shared repo, and how the reader agent would use it. | For the group. |
-| [`PITCH.md`](PITCH.md) | The one-paragraph pitch, written to Laura for her open house. | |
+| [`PITCH.md`](PITCH.md) | The one-paragraph pitch that proposed this shared repo, written to Laura for a group call she hosted. | |
 | [`additions/`](additions/README-ADDITIONS.md) | Eight more method pages: two-sided claim review, lookout and scorer, research with proof, fidelity check, cold read by another model, measured costs, storing a body of ideas, and shape and resonance. The claim-review and lookout pages are here because they're how we check research before trusting it: they turn "I think this is true" into a graded, scored judgment. | Read them. |
 
 ## Start here if you already use Laura's loop
@@ -48,7 +48,9 @@ Thinking of running a long project in Claude's projects beta, with a coordinator
 - **Sitting:** a stretch of work that ends when the user goes quiet (we use 45 minutes).
 - **Fork:** a copy of a session made with `claude -p --resume <id> --fork-session`. It has the whole conversation, and the original stays untouched.
 - **Night net:** a nightly job that wraps any session that ended without a wrap, using a fork of that session.
-- **Hook:** a script Claude Code runs at a set moment. The events used here are **SessionStart** (a session opens), **UserPromptSubmit** (the user sends a message), **PreToolUse** (before a tool runs; it can block the tool) and **Stop** (Claude has finished a reply; it can make Claude redo it).
+- **Hook:** a script Claude Code runs at a set moment. The events used here are **SessionStart** (a session opens), **UserPromptSubmit** (the user sends a message), **PreToolUse** (before a tool runs; it can block the tool), **PostToolUse** (after a tool runs) and **Stop** (Claude has finished a reply; it can make Claude redo it).
+- **Lab:** our name for the owner's project. "Lab additions" are our additions to Laura's wrap.
+- **We / the owner / the user:** the owner is the person whose project this is (the user, in hook messages). "We" is the owner and their Claude sessions together.
 - **Gate:** a hook that blocks something until a condition is met. A **closing gate** holds a thread's final message until a wrap has run and filed something.
 - **Rollover:** ending a long session at a set context size and continuing in a fresh one from a **START-HERE file** (what's in flight, the exact next step, the files).
 - **Cold read:** a review by a different model that sees only the sources and the finished work, none of our reasoning.
@@ -63,24 +65,27 @@ Thinking of running a long project in Claude's projects beta, with a coordinator
 - **Recall hit:** a past note or session that a search over your own record turns up when a new session starts or a topic comes back.
 - **"done:" / "needs you:":** the line a thread's last message starts with: finished, or waiting on the user, with what they need to do.
 
-## Install the hooks as a plugin
+## Install the hooks
 
-The folder is a Claude Code plugin (`.claude-plugin/plugin.json`, `hooks/hooks.json`). From Claude Code:
+1. Clone or download this repo, and run `python3 tests/selftest.py`. It should print ALL PASS.
+2. Copy the hook you want from [`hooks/hooks.json`](hooks/hooks.json) into the `hooks` block of your own `settings.json`. Replace `${CLAUDE_PLUGIN_ROOT}` with the folder where you put this repo. Add one hook at a time.
+3. To switch a hook off, remove its line. The research trigger also turns off with `RESEARCH_TRIGGER=off`.
 
-```
-/plugin marketplace add <where you put this folder>
-/plugin install checked-loop
-```
+**What they expect from you:** the research trigger names a skill called `research` (change it with `RESEARCH_SKILL`), and the context watch names a wrap skill called `wrap` (change it with `WRAP_SKILL`). Neither skill ships here: use your own, or Laura's wrap from [Raw Clauding](https://github.com/lsnackerman/raw-clauding).
 
-Or copy a single hook into your own `settings.json` hooks block. Each hook's top comment says what it does, why, and how to switch it off. Run `python3 tests/selftest.py` first.
+**The claim gate runs on Stop,** which checks the reply you read in the terminal. In our projects setup the owner reads messages sent through a tool instead, so we also run the same checks before that tool (see [FAILURES.md](FAILURES.md#the-claim-gate-checked-the-wrong-surface)). That version is tied to our setup and isn't included.
+
+The folder also has a plugin manifest (`.claude-plugin/plugin.json`). It has no marketplace file yet, so `/plugin install` won't find it on its own. Copying the hooks as above is the tested route.
+
+Each hook's top comment says what it does, why, and how to configure it.
 
 ## The five lessons, if you read nothing else
 
-1. **A rule in CLAUDE.md is advice; a hook is a guarantee.** Rules that a script could check became hooks. Everything else went onto one short page. Our start-up load fell from 67,023 to 45,361 tokens. Afterwards a fresh session quoted rules word for word and a cold filing test passed 12 of 12. We didn't measure rule-following before and after, and it didn't fix the user's corrections reaching sessions (lesson 2) ([patterns/rule-diet.md](patterns/rule-diet.md)).
+1. **A rule in CLAUDE.md is advice; a hook runs every time.** Rules that a script could check became hooks. Everything else went onto one short page. Our start-up load fell from 67,023 to 45,361 tokens. Afterwards a fresh session quoted rules word for word and a cold filing test passed 12 of 12. We didn't measure rule-following before and after, and it didn't fix the user's corrections reaching sessions (lesson 2) ([patterns/rule-diet.md](patterns/rule-diet.md)).
 2. **A short list of the user's corrections beat a long page, and you can measure it.** In blind-graded test replies, the core rules plus a 12-line corrections page passed 33 of 40. The core rules plus the old 2,000-word page passed 28 of 40, and the core rules alone passed 19 and then 23 of 40 on two runs. Two replies per situation is a small sample ([patterns/corrections-load-test.md](patterns/corrections-load-test.md)).
 3. **Skills don't fire just because they exist.** With 94 skills installed, our debug log said the listing was over budget (58,713 characters against 30,000), and Claude Code dropped the descriptions of the least-used skills. We trimmed the list, and a hook that matches the user's own words now loads the research skill: it was the first tool call in 3 of 3 live tests ([FAILURES.md](FAILURES.md#skills-that-never-fired)).
 4. **Wrap at the end of every sitting, not only when a task is "done".** Long open discussions never reach "done", so they never wrapped: 0 of 15 such sittings. A timed wrap now runs in a copy of the session. So far it has run one unattended night, where all 9 copies completed, so it's rated *ran once clean* ([patterns/sitting-wrap.md](patterns/sitting-wrap.md)).
-5. **Your own past is a test set.** Over ten weeks, 262 local sessions had ended without a wrap. Replaying the wrap over them, plus 41 recovered cloud chats, routed 333 items, including 115 open threads, 74 questions owed to the user and 65 of the user's corrections. We checked 30 of them at the place they were filed, 10 ourselves and 20 by another model working cold, and found none filed wrongly (one couldn't be checked). It has run once ([patterns/replay.md](patterns/replay.md)).
+5. **Your own past is a test set.** Over ten weeks, 262 local sessions had ended without a wrap. Replaying the wrap over them, plus 41 recovered cloud chats, routed 333 items, including 115 open threads, 74 questions owed to the user and 65 of the user's corrections. We checked 30 of them at the place they were filed, 10 ourselves and 20 by another model working cold, and found none filed wrongly (one couldn't be checked, and we settled the other model's disputes by checking the source ourselves). It has run once ([patterns/replay.md](patterns/replay.md)).
 
 ## Join in
 

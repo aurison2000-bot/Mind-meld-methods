@@ -22,7 +22,7 @@ You are reading one person's Claude Code method files, shared so that other peop
 4. Recommend at most three things to try first. Don't install anything without the person's yes.
 
 ## Adopt a piece safely
-- **Hooks:** run `python3 tests/selftest.py` first (it should print ALL PASS), and read each hook's top comment. Install one hook at a time, with a known-bad and a known-good test in the person's own setup. Every hook has an off switch, named in its comment.
+- **Hooks:** run `python3 tests/selftest.py` first (it should print ALL PASS), and read each hook's top comment. Install one hook at a time, with a known-bad and a known-good test in the person's own setup. To switch one off, remove its line from their settings. The research and context hooks expect skills named `research` and `wrap` (configurable; neither ships here). See "Install the hooks" in README.md.
 - **Rules templates:** don't copy our rules. Copy the shape: at most 20 always-on rules, each said once, plus at most 12 lines of the person's own corrections. Then test them (`patterns/corrections-load-test.md` shows how).
 - **Wrap additions:** keep Laura's `/wrap` text as the base and put additions below a marker. Never edit her text in place.
 - **Background jobs** (sitting wrap, night net): start them read-only on a copy, and check the original files are unchanged by hash before letting them write.

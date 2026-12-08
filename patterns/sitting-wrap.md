@@ -26,7 +26,7 @@
   - it found two unchecked items.
   - The night job's cheaper summary of the same thread had none of these, and it called a proposal "Decided".
 - **First unattended night:** 9 forks, all completed. The night net caught 0 sessions that had a human in them, against 1 to 9 per night before.
-- **Tier: ran once clean.** It reaches *working* after a week of runs.
+- **Tier: ran once clean.** It reaches *working* after a week of runs, with an independent check written down.
 
 ## Cost
 Each fork rereads its thread, about 200K tokens. At about 11 sittings a day that is real usage, though on a subscription it costs no extra money.

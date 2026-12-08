@@ -9,7 +9,7 @@ Context = the input side of the latest model call: `input_tokens + cache_creatio
 - **Cost.** Every call re-sends the whole conversation. One of our threads ran to 966K and averaged about 606K tokens per call (398.5M tokens over 657 calls, measured). Rolling over keeps the average near 230K per call, roughly 2.5 times cheaper. That's a rough figure that ignores the difference in cache rates.
 - **Idle compaction.** Claude Code's docs say a session past about 200K tokens that sits idle gets compacted shortly before its cache expires. A user who works in bursts loses detail without noticing. We treat any compaction as a rollover trigger.
 - **Quality.** Chroma's context-rot study found performance "grows increasingly unreliable as input length grows". Lost in the Middle found the middle of a long input is used worst. Neither gives a safe number, and both say shorter is better.
-- **Room to work.** Measure your own start-up load first: ours was 158K in thread sessions before the [rule diet](rule-diet.md). A roll at 400K leaves enough room for one real task.
+- **Room to work.** Measure your own start-up load first: ours was 158K in our working threads before the [rule diet](rule-diet.md). That's a different measure from rule-diet.md's 67K, which was a fresh `claude -p` session. A roll at 400K leaves enough room for one real task.
 
 ## History
 We started at 250K and 300K. After a break-even check on 22 threads, plus what other practitioners reported, we raised it to 300K and 400K the same day.
