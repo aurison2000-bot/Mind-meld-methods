@@ -14,7 +14,7 @@
 3. **Run in date order, one at a time.** Use the same wrap prompt as a live sitting wrap: surface what's open, check each item against the files, route it to its one home, add beside and never rewrite, and say "nothing to route" when that's the truth. A guard checks the shared state file by diff after each run and restores it if a run broke the rules. It refused 3 runs.
 4. **Second reader:** we ran it on every session with 15 or more of the user's messages (193 sessions; 192 ran, and the remaining one had already had a full-copy wrap).
 5. **Proof, not scores:**
-   - **Our own sample:** we drew 10 routed items at random and checked each at the line where it was filed. 10 of 10 were where the log said, and 9 of 9 that quote the user match his words exactly, 6 of them by message id.
+   - **Our own sample:** we drew 10 routed items at random and checked each at the line where it was filed. 10 of 10 were where the log said, and 9 of 9 that quote the user match the owner's words exactly, 6 of them by message id.
    - **A cold check by another model:** ChatGPT got 20 items, each with its routing entry and the source passages, and no reasoning of ours. It had no dispute with 8. It disputed 12, and checked at the source, 10 of those disputes fell. 1 was a reading of the user's words (now labelled as one) and 1 stayed unchecked.
    - Across all 30, none was filed wrongly. Twice, the packet we built for the checker was at fault, not the filing.
 

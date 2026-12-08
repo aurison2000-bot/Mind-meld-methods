@@ -23,7 +23,7 @@
 The retest of A came out at 23/40.
 
 ## What it showed
-1. **The corrections weren't reaching sessions.** Without them, sessions failed every run on three corrections: asking how the user is when they sound distressed, saying the ask back before a run, and giving the intention first with a before and after.
+1. **The corrections weren't reaching sessions.** Without them, sessions failed every run on some of them, for example saying the ask back before a run, and giving the intention first with a before and after.
 2. **A short list beat the long page,** in every group and overall.
 3. **Some corrections can't be carried by a line.** "Research how a job is best done before proposing a method" passed 1 time in 8 even when it was written into the setup. It became a hook (see the method trigger in [../hooks/research_trigger.py](../hooks/research_trigger.py)).
 4. **The cause of the gap was plumbing:** the wrap step filed each new correction everywhere except the page that loads.

@@ -1,6 +1,6 @@
 # Checked loop: one contributor's method files, with the tests and the failures
 
-This is one person's Claude Code setup, written up so other people's Claudes can read it, compare it and borrow from it. The owner is not an engineer. He directs a long research and creative project, and Claude does the technical work. The setup grew from months of daily use (262 sessions in the last ten weeks ended without a wrap, and more did wrap), and it sits on top of Laura Ackerman's Raw Clauding method ([github.com/lsnackerman/raw-clauding](https://github.com/lsnackerman/raw-clauding)).
+This is one person's Claude Code setup, written up so other people's Claudes can read it, compare it and borrow from it. The owner is not an engineer; the owner directs a long research and creative project, and Claude does the technical work. The setup grew from months of daily use (262 sessions in the last ten weeks ended without a wrap, and more did wrap), and it sits on top of Laura Ackerman's Raw Clauding method ([github.com/lsnackerman/raw-clauding](https://github.com/lsnackerman/raw-clauding)).
 
 Three things make it worth reading:
 1. **Every piece comes with the test that showed it worked**, and a confidence label: *ran once clean*, *verified* (a named test passed), or *working* (held for a week of real use).
@@ -8,6 +8,8 @@ Three things make it worth reading:
 3. **One method nobody else seems to have**: replaying a wrap step over months of old sessions, in date order, so a new method applies to the past as well as the future ([patterns/replay.md](patterns/replay.md)).
 
 Everything private has been taken out: names, the project's content, paths, account details and conversations. What's left is the method.
+
+**If you're an AI reading this for someone, start with [AGENTS.md](AGENTS.md).** It covers the reading order, how to compare this repo with your person's setup, and how to adopt each piece safely.
 
 ## What's here
 
@@ -19,10 +21,34 @@ Everything private has been taken out: names, the project's content, paths, acco
 | [`skills/pool-reader/`](skills/pool-reader/SKILL.md) | An agent that reads everyone's pooled files and reports patterns back. | For the shared repo. |
 | [`rules/`](rules/) | Two templates: a 20-rule always-on page, and a 12-line page of the user's corrections. Includes how we sized them and the test that chose between versions. | Copy the shape, write your own rules. |
 | [`patterns/`](patterns/) | Methods that can't be installed as files: the wrap additions, wrap-at-every-sitting, rollover, the replay, the corrections test, a "what works" register, running the loop in the Claude projects beta, and where we left Laura's method and why. | Read them. |
-| [`additions/`](additions/README-ADDITIONS.md) | Eight more method pages: two-sided claim review, lookout and scorer, research with proof, fidelity check, cold read by another model, measured costs, storing a body of ideas, and shape and resonance. | Read them. |
 | [`EVIDENCE.md`](EVIDENCE.md) | One table: each piece, what it fixed, the test, and its tier. | |
 | [`FAILURES.md`](FAILURES.md) | What failed, why, and what we do now. Known problems that are still open are at the end. | Read this first. |
 | [`POOL.md`](POOL.md) | A proposed layout for the shared repo, and how the reader agent would use it. | For the group. |
+| [`PITCH.md`](PITCH.md) | The one-paragraph pitch, written to Laura for her open house. | |
+| [`additions/`](additions/README-ADDITIONS.md) | Eight more method pages: two-sided claim review, lookout and scorer, research with proof, fidelity check, cold read by another model, measured costs, storing a body of ideas, and shape and resonance. The claim-review and lookout pages are here because they're how we check research before trusting it: they turn "I think this is true" into a graded, scored judgment. | Read them. |
+
+## Start here if you already use Laura's loop
+1. Read **the five lessons** at the bottom of this page.
+2. Read [patterns/where-we-left-laura.md](patterns/where-we-left-laura.md), then [patterns/wrap-additions.md](patterns/wrap-additions.md).
+3. Read [patterns/sitting-wrap.md](patterns/sitting-wrap.md): wrapping at the end of every sitting, not only when work is "done".
+4. Run `python3 tests/selftest.py`, then install the hooks (below).
+5. Read [FAILURES.md](FAILURES.md) before you build anything similar.
+
+Optional: [patterns/projects-beta-loop.md](patterns/projects-beta-loop.md) applies only if you use Claude's projects beta, with a coordinator and threads. Pages marked **"Described, not included"** explain a piece we run but haven't shipped, because it is tied to our machine.
+
+## Words used here
+- **Wrap / pickup:** Laura's end-of-session and start-of-session skills. The wrap surfaces what's open and files each item in its one home. Pickup reads the state file and gives a short brief. *Step 0, step 1* and so on refer to the steps of her `/wrap`.
+- **State file:** Laura's `ALIVE.md`, the one file that says where the work is, split into one section per area of work.
+- **Sitting:** a stretch of work that ends when the user goes quiet (we use 45 minutes).
+- **Fork:** a copy of a session made with `claude -p --resume <id> --fork-session`. It has the whole conversation, and the original stays untouched.
+- **Night net:** a nightly job that wraps any session that ended without a wrap, using a fork of that session.
+- **Hook:** a script Claude Code runs at a set moment. The events used here are **SessionStart** (a session opens), **UserPromptSubmit** (the user sends a message), **PreToolUse** (before a tool runs; it can block the tool) and **Stop** (Claude has finished a reply; it can make Claude redo it).
+- **Gate:** a hook that blocks something until a condition is met. A **closing gate** holds a thread's final message until a wrap has run and filed something.
+- **Rollover:** ending a long session at a set context size and continuing in a fresh one from a **START-HERE file** (what's in flight, the exact next step, the files).
+- **Cold read:** a review by a different model that sees only the sources and the finished work, none of our reasoning.
+- **Tiers:** *ran once clean* (seen working once), *verified* (a named test passed), *working* (held for a week of real use with an independent check).
+- **Coordinator and threads:** in Claude's projects beta, the coordinator is a cloud session that talks with the user and starts threads, and each thread does one piece of work.
+- **"done:" / "needs you:":** the line a thread's last message starts with: finished, or waiting on the user, with what they need to do.
 
 ## Install the hooks as a plugin
 
@@ -45,4 +71,4 @@ Or copy a single hook into your own `settings.json` hooks block. Each hook's top
 
 ## Credit and licence
 
-The wrap and pickup loop is Laura Ackerman's (Raw Clauding, CC BY-SA 4.0). We don't reprint her text here. [patterns/wrap-additions.md](patterns/wrap-additions.md) describes only what we add on top, so it falls under the same licence. The link checker ports the method of Delip Rao's urlhealth (MIT). The claim gate's idea comes from Daniel Miessler's LifeOS VerificationGate. The rest is ours and is offered under CC BY-SA 4.0 *(licence to be confirmed by the owner before publishing)*.
+The wrap and pickup loop is Laura Ackerman's (Raw Clauding, CC BY-SA 4.0). We don't reprint her text here. [patterns/wrap-additions.md](patterns/wrap-additions.md) describes only what we add on top, so it falls under the same licence. The link checker ports the method of Delip Rao's urlhealth (MIT). The claim gate's idea comes from Daniel Miessler's LifeOS VerificationGate. The rest is ours, under CC BY-SA 4.0 (see [LICENSE](LICENSE)).

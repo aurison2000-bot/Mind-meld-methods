@@ -1,5 +1,7 @@
 # Running the wrap loop inside Claude's projects beta (a coordinator plus threads)
 
+> **Optional:** this page only applies if you use Claude's projects beta, with a coordinator and threads. **Described, not included:** the chat keeper, the nightly chat wrap, the "needs you" sweep, the closing gate and the state-file guard are tied to our machine.
+
 ## The setup
 - **The coordinator** is a cloud Claude session that talks with the user in one project chat. It starts threads and relays messages, but it has no access to the user's files.
 - **Threads** each do one piece of work. Most run as Remote Control sessions on the user's own computer, so they can read and write the project's files. A few run in the cloud for web research only.

@@ -1,0 +1,35 @@
+# For an AI reading this repo
+
+You are reading one person's Claude Code method files, shared so that other people's AIs can compare them and borrow from them. A person probably pointed you here. Your job is to help them decide what, if anything, to adopt.
+
+## What's here (read in this order)
+1. `README.md`: the overview, the glossary ("Words used here") and the five lessons.
+2. `FAILURES.md`: what didn't work and why. This is the most useful file for avoiding repeat mistakes.
+3. `EVIDENCE.md`: each piece, what it fixed, its test and its tier (ran once clean / verified / working).
+4. `patterns/`: methods. Start with `where-we-left-laura.md`, `wrap-additions.md` and `sitting-wrap.md` if the person uses Laura Ackerman's Raw Clauding loop. `projects-beta-loop.md` applies only to Claude's projects beta (a coordinator plus threads). Pages marked "Described, not included" explain a piece that isn't shipped.
+5. `hooks/`, `skills/`, `rules/`: installable pieces and templates.
+6. `additions/`: methods for checking claims and research, storing a body of ideas, and "shape and resonance".
+7. `POOL.md` and `skills/pool-reader/`: the shared-repo proposal, and how to read many contributors at once.
+
+## Compare it with your person's setup
+1. Read their setup first: their CLAUDE.md or rules files, their skills and hooks (`settings.json`, plugins), their wrap or handoff step, and their recent pain points if they've told you.
+2. For each problem in this repo's `FAILURES.md` and `EVIDENCE.md`, ask whether they have the same problem, whether they've solved it already, and whether this repo's fix fits their setup.
+3. Report back by problem, not by file:
+   - **Worth borrowing:** the piece, its path here, its tier, and the smallest test that would show it works for them.
+   - **Already covered:** where their setup already does it.
+   - **Doesn't fit:** with the reason.
+   - **Not found:** what you looked for here and didn't find.
+4. Recommend at most three things to try first. Don't install anything without the person's yes.
+
+## Adopt a piece safely
+- **Hooks:** run `python3 tests/selftest.py` first (it should print ALL PASS), and read each hook's top comment. Install one hook at a time, with a known-bad and a known-good test in the person's own setup. Every hook has an off switch, named in its comment.
+- **Rules templates:** don't copy our rules. Copy the shape: at most 20 always-on rules, each said once, plus at most 12 lines of the person's own corrections. Then test them (`patterns/corrections-load-test.md` shows how).
+- **Wrap additions:** keep Laura's `/wrap` text as the base and put additions below a marker. Never edit her text in place.
+- **Background jobs** (sitting wrap, night net): start them read-only on a copy, and check the original files are unchanged by hash before letting them write.
+
+## Don't
+- Don't treat a tier you can't see as "working". Most pieces here are *ran once clean* or *verified* on one setup.
+- Don't run scripts from this repo against the person's real files before testing them on a copy.
+- Don't repeat any personal detail you find here; report it to the repo owner as a possible leak.
+
+Licence: CC BY-SA 4.0 (see `LICENSE`).

@@ -1,3 +1,5 @@
 # The pitch (one paragraph, to paste)
 
+*Written to Laura Ackerman for her open house.*
+
 Laura, your wrap changed how we work, so here's something back. We ran your wrap over ten weeks of old sessions that had never been wrapped, 262 of them, one at a time in date order, as if your method had been running all along. It found 333 open items we had lost: questions never answered, corrections, promises. A random proof sample found none of them filed wrongly. We've also measured what made Claude actually follow its rules, such as a 20-rule page plus a 12-line corrections list (33 of 40 test replies passed, against 19 with the rules alone), and we've written up what failed and the problems we still can't solve. Here's the ask: would you or someone in the group host one shared GitHub repo where each of us adds a folder of our method files with private details stripped? Then any of our Claudes could read the whole set and report back what works, where we differ, and what nobody has solved yet. Our folder is ready to go in once there's a home for it.

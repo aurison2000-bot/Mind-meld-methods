@@ -1,5 +1,7 @@
 # Rule diet: every checkable rule becomes a hook, the rest becomes one short page
 
+> **Described, not included:** the 7-check PreToolUse dispatcher and its self-test are tied to our file layout. The claim gate, link checker, research trigger and context watch are included in `hooks/`.
+
 ## Before
 About 24,500 words were loaded at every session start: 8 rule files, CLAUDE.md, an imported partnership essay, the memory index, project instructions, and the text of 7 start-up hooks. Words like always, never, must, only and every appeared 368 times. The core rules were repeated across files: "research live first" 7 times, "no option menus" 6, "quote the user verbatim" 6, "check before claiming" 5.
 

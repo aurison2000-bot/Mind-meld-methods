@@ -14,7 +14,7 @@ These are the failures that cost us the most, roughly in the order we hit them, 
 
 ## The claim gate checked the wrong surface
 - **What happened:** The Stop-hook claim gate passed its tests, yet the user kept reading unchecked claims.
-- **Why:** A Stop hook sees only the terminal reply (`last_assistant_message`). The user reads a thread, where replies leave through a tool call. Nothing he actually read was gated.
+- **Why:** A Stop hook sees only the terminal reply (`last_assistant_message`). The user reads a thread, where replies leave through a tool call. Nothing the owner actually read was gated.
 - **Now:** A PreToolUse hook runs the same checks on the message-posting tool. **Lesson:** check that the gate guards the surface the person reads.
 
 ## Tests that weren't isolated

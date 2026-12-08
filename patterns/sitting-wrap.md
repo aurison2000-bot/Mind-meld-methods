@@ -1,5 +1,7 @@
 # Wrap at the end of every sitting, in a copy of the session
 
+> **Described, not included:** the background job that finds quiet sessions and starts the forks is specific to our machine, so it is not in this repo. The fork prompt is included ([sitting-wrap-prompt.md](sitting-wrap-prompt.md)), and the command it runs is `claude -p --resume <id> --fork-session`.
+
 **The problem:** if the wrap runs only when work is "done", long open discussions never wrap. In ours, 0 of 15 such sittings ended with a wrap. Laura's own `/wrap` lists more moments to wrap: "Completed major work", "Switching contexts", "Context running low", "End of session". Ours had only the first.
 
 ## How it works

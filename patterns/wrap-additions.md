@@ -1,5 +1,7 @@
 # Our additions to Laura's /wrap
 
+> **Described, not included:** the closing gate, the night net and the state-file guard named below are tied to our machine. The additions themselves are text, so you can paste them under Laura's `/wrap`.
+
 Use Laura Ackerman's `/wrap` from [github.com/lsnackerman/raw-clauding](https://github.com/lsnackerman/raw-clauding) (`Core/skills/wrap/SKILL.md`) word for word, then add these below it under a "Local additions" heading. Where an addition and her text seem to differ, do hers first and then the addition. Her text is CC BY-SA 4.0, so these additions share that licence.
 
 **A. When to wrap: in threads too, and at every sitting**

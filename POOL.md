@@ -49,8 +49,8 @@ Two rules keep it useful:
 5. Write the report to `reports/<date>-<handle>.md`. Every line cites a file path in the repo, and no claim goes beyond what the files say.
 
 ## How it would work for us
-- **Our folder going out:** this package becomes `contributors/<our handle>/`. Nothing goes out without the owner's explicit yes. The leak check runs and its result is shown to him before each push.
-- **The pool coming in:** a read-only clone lives in one folder in our own tree. When the owner asks, or on a schedule he agrees to, our Claude pulls it, runs the reader, and files its report beside our other research reports.
+- **Our folder going out:** this package becomes `contributors/<our handle>/`. Nothing goes out without the owner's explicit yes. The leak check runs and its result is shown to the owner before each push.
+- **The pool coming in:** a read-only clone lives in one folder in our own tree. When the owner asks, or on a schedule the owner agrees to, our Claude pulls it, runs the reader, and files its report beside our other research reports.
 - **Our own record never goes into the pool.** Only what is in our contributor folder is shared.
 - **What we take from it:** each "worth trying for us" item comes to the owner as a yes or no, with its source and evidence. Our normal rule holds: research it, test it on a small sample, then adopt. Nothing gets installed just because it was in the pool.
 - **Giving back:** when we test someone's piece, we add the result to our EVIDENCE.md and credit their folder. Over time the pool collects tested results from many setups, not just claims.

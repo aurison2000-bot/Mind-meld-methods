@@ -1,5 +1,7 @@
 # A "what works" register: so a fix doesn't break something that was working
 
+> **Described, not included:** the register script runs our own checks, so it is not in this repo. The pattern is what is shared.
+
 **The problem:** our build log recorded what *changed*. Nothing recorded what had to *keep* working. Before changing a file, a session saw that file's last five changes, but not what already worked or how to tell whether it still did. So each fix was tested only against the problem it was fixing.
 
 We already had checks, but in eight separate places, each with its own trigger:
