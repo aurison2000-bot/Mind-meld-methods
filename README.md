@@ -19,6 +19,7 @@ Everything private has been taken out: names, the project's content, paths, acco
 | [`skills/pool-reader/`](skills/pool-reader/SKILL.md) | An agent that reads everyone's pooled files and reports patterns back. | For the shared repo. |
 | [`rules/`](rules/) | Two templates: a 20-rule always-on page, and a 12-line page of the user's corrections. Includes how we sized them and the test that chose between versions. | Copy the shape, write your own rules. |
 | [`patterns/`](patterns/) | Methods that can't be installed as files: the wrap additions, wrap-at-every-sitting, rollover, the replay, the corrections test, a "what works" register, running the loop in the Claude projects beta, and where we left Laura's method and why. | Read them. |
+| [`additions/`](additions/README-ADDITIONS.md) | Eight more method pages: two-sided claim review, lookout and scorer, research with proof, fidelity check, cold read by another model, measured costs, storing a body of ideas, and shape and resonance. | Read them. |
 | [`EVIDENCE.md`](EVIDENCE.md) | One table: each piece, what it fixed, the test, and its tier. | |
 | [`FAILURES.md`](FAILURES.md) | What failed, why, and what we do now. Known problems that are still open are at the end. | Read this first. |
 | [`POOL.md`](POOL.md) | A proposed layout for the shared repo, and how the reader agent would use it. | For the group. |
