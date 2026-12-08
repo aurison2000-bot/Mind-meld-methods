@@ -46,7 +46,7 @@ No piece is at *working* yet: that needs a week of real use with an independent 
 - You don't want to maintain the background jobs that keep the loop whole.
 
 ## Questions we're still testing
-- **We're trialling a move back to plain Claude Code on the Mac;** results to follow.
+- **We're weighing a move back to plain Claude Code on the Mac;** results will be added here.
 - Does the relay fix hold for a week with an independent check?
 - Can the coordinator's chat be saved promptly on quiet days?
 - Does the timed wrap hold for a week with an independent check, which would earn it *working*?
