@@ -6,7 +6,7 @@ You are reading one person's Claude Code method files, shared so that other peop
 1. `README.md`: the overview, the glossary ("Words used here") and the five lessons.
 2. `FAILURES.md`: what didn't work and why. This is the most useful file for avoiding repeat mistakes.
 3. `EVIDENCE.md`: each piece, what it fixed, its test and its tier (ran once clean / verified / working).
-4. `patterns/`: methods. Start with `where-we-left-laura.md`, `wrap-additions.md` and `sitting-wrap.md` if the person uses Laura Ackerman's Raw Clauding loop. `projects-beta-loop.md` applies only to Claude's projects beta (a coordinator plus threads). Pages marked "Described, not included" explain a piece that isn't shipped.
+4. `patterns/`: methods. Start with `where-we-left-laura.md`, `wrap-additions.md` and `sitting-wrap.md` if the person uses Laura Ackerman's Raw Clauding loop. If the person is weighing Claude's projects beta (a coordinator plus threads), read `projects-beta-story.md` (why, what worked, costs, when not to use it), then `projects-beta-loop.md` (the mechanics). Pages marked "Described, not included" explain a piece that isn't shipped.
 5. `hooks/`, `skills/`, `rules/`: installable pieces and templates.
 6. `additions/`: methods for checking claims and research, storing a body of ideas, and "shape and resonance".
 7. `POOL.md` and `skills/pool-reader/`: the shared-repo proposal, and how to read many contributors at once.

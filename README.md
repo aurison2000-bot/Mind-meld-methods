@@ -7,7 +7,7 @@
 This is one person's Claude Code setup, written up so other people's Claudes can read it, compare it and borrow from it. The owner is not an engineer; the owner directs a long research and creative project, and Claude does the technical work. It grew from months of daily use, and it sits on top of Laura Ackerman's Raw Clauding method ([github.com/lsnackerman/raw-clauding](https://github.com/lsnackerman/raw-clauding)).
 
 Three things make it worth reading:
-1. **Every piece comes with the test we ran on it**, and a confidence label: *ran once clean* (seen working once), *verified* (a named test passed), or *working* (held for a week of real use). No piece has reached *working* yet. Every number is from one setup, so treat it as one data point, not a benchmark ([EVIDENCE.md](EVIDENCE.md)).
+1. **Every piece comes with the test we ran on it**, and a confidence label: *ran once clean* (seen working once), *verified* (a named test passed), or *working* (held for a week of real use, with an independent check written down). No piece has reached *working* yet. Every number is from one setup, so treat it as one data point, not a benchmark ([EVIDENCE.md](EVIDENCE.md)).
 2. **The failures are written up beside the wins** ([FAILURES.md](FAILURES.md)). In our experience that is the most useful part for anyone else.
 3. **A method we haven't seen written up elsewhere** (we haven't searched exhaustively): replaying a wrap step over months of old sessions, in date order, so a new method applies to the past as well as the future ([patterns/replay.md](patterns/replay.md)).
 
@@ -40,7 +40,7 @@ We removed names, the project's content, paths, account details and conversation
 
 Want to work from your phone? See [patterns/remote-control-setup.md](patterns/remote-control-setup.md): an always-on Mac, Remote Control, the sandbox limits we hit and how a day works.
 
-Optional: [patterns/projects-beta-loop.md](patterns/projects-beta-loop.md) applies only if you use Claude's projects beta, with a coordinator and threads. Pages marked **"Described, not included"** explain a piece we run but haven't shipped, because it is tied to our machine.
+Thinking of running a long project in Claude's projects beta, with a coordinator and threads? Read [patterns/projects-beta-story.md](patterns/projects-beta-story.md) first: why we tried it, what worked, what it costs and when not to use it. The mechanics are in [patterns/projects-beta-loop.md](patterns/projects-beta-loop.md). Pages marked **"Described, not included"** explain a piece we run but haven't shipped, because it is tied to our machine.
 
 ## Words used here
 - **Wrap / pickup:** Laura's end-of-session and start-of-session skills. The wrap surfaces what's open and files each item in its one home. Pickup reads the state file and gives a short brief. *Step 0, step 1* and so on refer to the steps of her `/wrap`.
@@ -52,7 +52,7 @@ Optional: [patterns/projects-beta-loop.md](patterns/projects-beta-loop.md) appli
 - **Gate:** a hook that blocks something until a condition is met. A **closing gate** holds a thread's final message until a wrap has run and filed something.
 - **Rollover:** ending a long session at a set context size and continuing in a fresh one from a **START-HERE file** (what's in flight, the exact next step, the files).
 - **Cold read:** a review by a different model that sees only the sources and the finished work, none of our reasoning.
-- **Tiers:** *ran once clean* (seen working once), *verified* (a named test passed), *working* (held for a week of real use). No piece here is at *working* yet.
+- **Tiers:** *ran once clean* (seen working once), *verified* (a named test passed), *working* (held for a week of real use, with an independent check written down). No piece here is at *working* yet.
 - **Coordinator and threads:** in Claude's projects beta, the coordinator is a cloud session that talks with the user and starts threads, and each thread does one piece of work.
 - **Shape and resonance:** Laura's phrase for what the work is for. Shape means an idea gets said plainly, its parts are placed, and it's tested against its sources. Resonance means a source, another idea or another part of the work rings with it. We use it as the measure of a session ([additions/patterns/shape-and-resonance.md](additions/patterns/shape-and-resonance.md)).
 - **Lookout / scorer:** two agents. The lookout writes leads with dated predictions. The scorer reviews them cold, and each agent's trust comes from its own scored record ([additions/patterns/lookout-and-scorer.md](additions/patterns/lookout-and-scorer.md)).

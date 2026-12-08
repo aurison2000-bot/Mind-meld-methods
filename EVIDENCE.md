@@ -1,6 +1,6 @@
 # Evidence: what each piece fixed, the test, and its tier
 
-Tiers: **ran once clean** means seen working once. **Verified** means a named test passed. **Working** means it held for a week of real use. Every number below comes from a test or count we ran ourselves on one setup, so treat it as one data point, not a benchmark.
+Tiers: **ran once clean** means seen working once. **Verified** means a named test passed. **Working** means it held for a week of real use, with an independent check written down. Every number below comes from a test or count we ran ourselves on one setup, so treat it as one data point, not a benchmark.
 
 | Piece | What it fixed | Test | Tier |
 |---|---|---|---|
