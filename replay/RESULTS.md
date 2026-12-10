@@ -101,3 +101,4 @@ The records hold private conversations, so they aren't published. The tags let u
 | S19 | The skill-trigger test |
 | S20 | The check of which pages each AI really gets |
 | S21 | Trials of other projects' ideas, and the corrections re-test |
+| S22 | The count of replay lessons that state a reason (keyword search) |

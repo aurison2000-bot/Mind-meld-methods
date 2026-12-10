@@ -20,7 +20,7 @@ You can read each folder without the rest. The last column says what you need to
 
 | You want | Take | What's in it | Needs |
 |---|---|---|---|
-| **To learn from our biggest experiment:** running a method over 60 old sessions, what it cost, what worked and what didn't | [`replay/`](replay/README.md) | Short pages, nothing to install | Reading |
+| **To learn from our biggest experiment:** running a method over 60 old sessions, what it cost, what worked and what didn't | [`replay/`](replay/README.md) | Short pages, nothing to install. Trying it yourself? Start with [where we misstepped](replay/BEFORE-YOU-RUN-ONE.md) | Reading |
 | **Claude to stop claiming what it didn't check** | [`checks/`](checks/README.md) | Hooks with their tests. Installs into Claude Code | Claude Code |
 | **Rules Claude follows,** without a page nobody reads | [`rules/`](rules/README.md) | Two templates, and the test that chose between them | Any AI with a rules page |
 | **Every session to end tidily** (you use Laura Ackerman's wrap) | [`wrap/`](wrap/README.md) | What we add to her wrap | Claude Code and Laura's loop. Partly described, not included |

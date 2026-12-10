@@ -30,6 +30,8 @@ We kept a numbered list. None of these has been shown to work better than hers. 
 - **Did it find what we already knew?** Two judges check each of our lessons against the replay's, and the other way round, with planted right and wrong answers to test the judges.
 
 ## Try it on five sessions
+Read [BEFORE-YOU-RUN-ONE.md](BEFORE-YOU-RUN-ONE.md) first: it says what we would do differently.
+
 1. Work in a copy. Keep the original out of reach, by a setting and not only by an instruction.
 2. Use the method's own text. Compare what will run with the author's file, and ask a fresh AI to quote the pages it loaded.
 3. Run five sessions in order. Before the next one, ask: **what will it read that the last one wrote?** If the answer is "nothing", you aren't testing a method that learns.

@@ -17,6 +17,7 @@
 
 | Page | Read it for |
 |---|---|
+| **[BEFORE-YOU-RUN-ONE.md](BEFORE-YOU-RUN-ONE.md)** | **Start here if you want to try it:** where we misstepped (above all, we kept the corrections and lost the reasons) and what to do instead |
 | [HOW-WE-DID-IT.md](HOW-WE-DID-IT.md) | The steps, every place we departed from Laura's method and why, and how to try it on five sessions |
 | [RESULTS.md](RESULTS.md) | Every test: what was counted, out of what, and what a fail means |
 | [WHAT-WORKED.md](WHAT-WORKED.md) | What held up, with how sure we are |
