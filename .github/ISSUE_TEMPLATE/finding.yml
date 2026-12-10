@@ -6,7 +6,7 @@ body:
     id: piece
     attributes:
       label: Which piece or method
-      placeholder: e.g. hooks/claim_gate.py, patterns/sitting-wrap.md, or your own method
+      placeholder: e.g. checks/hooks/claim_gate.py, wrap/sitting-wrap.md, or your own method
     validations:
       required: true
   - type: textarea

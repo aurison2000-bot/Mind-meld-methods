@@ -1,0 +1,23 @@
+# Words used in this repo
+
+- **Wrap / pickup:** Laura's end-of-session and start-of-session skills. The wrap surfaces what's open and files each item in its one home. Pickup reads the state file and gives a short brief. *Step 0, step 1* and so on refer to the steps of her `/wrap`.
+- **State file:** Laura's `ALIVE.md`, the one file that says where the work is, split into one section per area of work.
+- **Sitting:** a stretch of work that ends when the user goes quiet (we use 45 minutes).
+- **Fork:** a copy of a session made with `claude -p --resume <id> --fork-session`. It has the whole conversation, and the original stays untouched.
+- **Night net:** a nightly job that wraps any session that ended without a wrap, using a fork of that session.
+- **Hook:** a script Claude Code runs at a set moment. The events used here are **SessionStart** (a session opens), **UserPromptSubmit** (the user sends a message), **PreToolUse** (before a tool runs; it can block the tool), **PostToolUse** (after a tool runs) and **Stop** (Claude has finished a reply; it can make Claude redo it).
+- **Lab:** our name for the owner's project. "Lab additions" are our additions to Laura's wrap.
+- **We / the owner / the user:** the owner is the person whose project this is (the user, in hook messages). "We" is the owner and their Claude sessions together.
+- **Gate:** a hook that blocks something until a condition is met. A **closing gate** holds a thread's final message until a wrap has run and filed something.
+- **Rollover:** ending a long session at a set context size and continuing in a fresh one from a **START-HERE file** (what's in flight, the exact next step, the files).
+- **Cold read:** a review by a different model that sees only the sources and the finished work, none of our reasoning.
+- **Tiers:** *ran once clean* (seen working once), *verified* (a named test passed), *working* (held for a week of real use, with an independent check written down). No piece here is at *working* yet.
+- **Coordinator and threads:** in Claude's projects beta, the coordinator is a cloud session that talks with the user and starts threads, and each thread does one piece of work.
+- **Shape and resonance:** Laura's phrase for what the work is for. Shape means an idea gets said plainly, its parts are placed, and it's tested against its sources. Resonance means a source, another idea or another part of the work rings with it. We use it as the measure of a session ([ideas/shape-and-resonance.md](ideas/shape-and-resonance.md)).
+- **Lookout / scorer:** two agents. The lookout writes leads with dated predictions. The scorer reviews them cold, and each agent's trust comes from its own scored record ([research/lookout-and-scorer.md](research/lookout-and-scorer.md)).
+- **Pool:** the shared repo where each contributor adds a folder of method files, read by everyone's AI ([POOL.md](pool/POOL.md)).
+- **Remote Control:** Claude Code's feature for reaching a session on your own computer from the Claude app on a phone or tablet ([projects/remote-control-setup.md](projects/remote-control-setup.md)).
+- **Sandbox / auto mode:** Claude Code's OS-level limits on what a command may write or reach, and the mode that runs approved kinds of commands without asking each time.
+- **Proof sample:** items drawn at random, with a fixed seed, and checked at the exact place they were filed, so a "it worked" claim rests on checked cases.
+- **Recall hit:** a past note or session that a search over your own record turns up when a new session starts or a topic comes back.
+- **"done:" / "needs you:":** the line a thread's last message starts with: finished, or waiting on the user, with what they need to do.

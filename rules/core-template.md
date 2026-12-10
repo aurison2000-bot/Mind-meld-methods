@@ -1,6 +1,6 @@
 # Core rules (always on; at most 20 rules, each said once)
 
-*A template of our always-on page, with the project-specific parts taken out. Ours is 807 words. The sizing and the evidence are in [../patterns/rule-diet.md](../patterns/rule-diet.md). Lines in angle brackets are for you to fill in.*
+*A template of our always-on page, with the project-specific parts taken out. Ours is 807 words. The sizing and the evidence are in [rule-diet.md](rule-diet.md). Lines in angle brackets are for you to fill in.*
 
 **Goal** (in the owner's own words): <one or two sentences, quoted, dated>
 **Measure:** <how the work is judged; ours: "whether the owner's ideas take clearer shape and find resonance, never by speed, output or how much got built">
@@ -33,6 +33,6 @@
 17. Before saying "they never said" or asking them anything, search <where their words are kept>.
 18. File in the same session. One home per item, named for the moment someone will look for it, with its source and a pointer from its folder's index.
 19. Search before re-deriving: distilled files first. Count the hits, and distrust a clean negative.
-20. Stamp every addition with the date, local time and who. Add beside; never rewrite.
+20. The owner's words and the records are never lost: quote them exactly, date every change, and keep the old text before changing it. Logs only grow. Working pages get merged and shortened. *(Ours used to say "add beside; never rewrite", and the pages bloated.)*
 
 **Load when the moment comes:** <pointers to longer pages that load only when their work starts>

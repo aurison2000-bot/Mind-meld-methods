@@ -13,6 +13,6 @@ body:
     id: what
     attributes:
       label: What's wrong
-      description: For a hook, paste the output of python3 tests/selftest.py if it's relevant.
+      description: For a hook, paste the output of python3 checks/tests/selftest.py if it's relevant.
     validations:
       required: true
