@@ -13,7 +13,7 @@ Three things make this worse:
 - **Nothing we wrote asked for it.** Our instructions to the replay never mentioned the owner's reasons.
 - **Our tests couldn't see it.** We scored whether a mistake came back, not whether the AI understood.
 
-**Is this why the lessons didn't change behaviour? We don't know.** It's a reasonable guess and it's untested.
+**Is this why the lessons didn't change behaviour? We don't know, but adding the reasons didn't fix it.** We tested that next: [Does keeping the why help?](DOES-THE-WHY-HELP.md)
 
 ### Do this instead
 1. For each correction, write three lines: **what happened · what to do · why, in the person's own words.**
